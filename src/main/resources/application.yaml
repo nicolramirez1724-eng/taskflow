@@ -1,0 +1,41 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: TaskFlow API
+  # Conexión a Base de Datos Relacional MySQL
+  datasource:
+    url: jdbc:mysql://localhost:3306/taskflowdb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: WickedGame07*
+  sql:
+    init:
+      mode: always
+  # Configuración JPA para MySQL
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# Propiedades personalizadas para el proyecto integrador
+taskflow:
+  environment: Desarrollo Local (MySQL)
+  max-tasks: 100
+  stats:
+    enabled: true
+  security:
+    jwt:
+      secret: ${JWT_SECRET:ClaveSecretaSuperSeguraParaTaskFlowApi2026!}
+      expiration-ms: ${JWT_EXPIRATION_MS:28800000} # 8 horas
+    cors:
+      allowed-origins:
+        - "http://localhost:3000"
+        - "http://localhost:5173"
